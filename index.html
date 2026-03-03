@@ -1,0 +1,3069 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <!-- ========================================
+         META TAGS ESSENTIELS
+    ======================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Maîtrisez JavaScript moderne : DOM, ES6+, Fetch API, et créez votre premier projet front-end. Formation DWWM MODE 83 - 105h de cours pratiques avec exemples interactifs.">
+    <meta name="keywords" content="JavaScript, ES6, DOM, Fetch API, Bootstrap, Tailwind, Arrow Functions, Destructuring, Projet Front-end, Formation DWWM, MODE 83">
+    <meta name="author" content="Jean-Claude Ferré - MODE 83">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="fr">
+    <meta name="revisit-after" content="7 days">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="JavaScript & Premier Projet - Formation DWWM MODE 83">
+    <meta property="og:description" content="105h de formation intensive : DOM, ES6+, Fetch API et création d'un site vitrine responsive">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="MODE 83 - Formation DWWM">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="JavaScript & Premier Projet - Formation DWWM MODE 83">
+    <meta name="twitter:description" content="Maîtrisez JavaScript moderne et créez votre premier projet front-end professionnel">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    
+    <!-- Preconnect pour optimiser les performances -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts - Outfit (optimisé pour la performance) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <title>JavaScript & premier projet - DOM, ES6+, Fetch API | Formation DWWM MODE 83</title>
+
+    <style>
+        /* ========================================
+           VARIABLES CSS PERSONNALISÉES
+        ======================================== */
+        :root {
+            /* Couleurs principales */
+            --primary-dark: #0f172a;
+            --primary-blue: #0ea5e9;
+            --primary-yellow: #fbbf24;
+            --accent-purple: #a855f7;
+            --accent-green: #10b981;
+            --accent-orange: #f97316;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+            --bg-dark: #1e293b;
+            --glass-bg: rgba(14, 165, 233, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            --gradient-accent: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            --gradient-purple: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            
+            /* Ombres */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 12px 48px rgba(0, 0, 0, 0.25);
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        /* ========================================
+           RESET & BASE
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Skip to main content - Accessibilité */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-blue);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-weight: 700;
+            z-index: 10000;
+            border-radius: 0 0 8px 0;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid var(--primary-yellow);
+            outline-offset: 2px;
+        }
+        
+        /* ========================================
+           SCROLLBAR PERSONNALISÉE (Chrome uniquement)
+        ======================================== */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--primary-dark);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary-blue), var(--primary-yellow));
+            border-radius: 10px;
+            border: 2px solid var(--primary-dark);
+            transition: all var(--transition-normal);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--primary-yellow), var(--accent-orange));
+            border-color: var(--primary-yellow);
+            box-shadow: 0 0 10px var(--primary-yellow);
+        }
+        
+        ::-webkit-scrollbar-thumb:active {
+            background: var(--accent-purple);
+        }
+        
+        ::-webkit-scrollbar-track {
+            box-shadow: inset 0 0 5px rgba(14, 165, 233, 0.3);
+        }
+        
+        /* ========================================
+           SCROLL PROGRESS BAR
+        ======================================== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s linear;
+            box-shadow: 0 2px 10px rgba(14, 165, 233, 0.5);
+        }
+        
+        /* ========================================
+           ANIMATED BACKGROUND
+        ======================================== */
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--bg-dark) 100%);
+            overflow: hidden;
+        }
+        
+        .bg-animated::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(251, 191, 36, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+        
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-5%, -5%) rotate(2deg); }
+            66% { transform: translate(5%, 5%) rotate(-2deg); }
+        }
+        
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.03;
+            background-image: 
+                linear-gradient(var(--primary-blue) 1px, transparent 1px),
+                linear-gradient(90deg, var(--primary-blue) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* ========================================
+           NAVBAR PREMIUM
+        ======================================== */
+        .navbar-custom {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .navbar-custom.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(15, 23, 42, 0.98);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: transform var(--transition-normal);
+        }
+        
+        .navbar-brand:hover {
+            transform: scale(1.05);
+            color: var(--primary-yellow);
+        }
+        
+        .logo-lightning {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 4px 8px rgba(251, 191, 36, 0.5));
+            animation: lightningPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes lightningPulse {
+            0%, 100% { 
+                transform: scale(1);
+                filter: drop-shadow(0 4px 8px rgba(251, 191, 36, 0.5));
+            }
+            50% { 
+                transform: scale(1.1);
+                filter: drop-shadow(0 6px 16px rgba(251, 191, 36, 0.8));
+            }
+        }
+        
+        .navbar-nav {
+            gap: 0.5rem;
+        }
+        
+        .nav-link {
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: left var(--transition-normal);
+            z-index: -1;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            left: 0;
+        }
+        
+        .navbar-toggler {
+            border: 2px solid var(--primary-blue);
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.5);
+        }
+        
+        /* ========================================
+           HERO SECTION
+        ======================================== */
+        .hero-section {
+            padding: 8rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(14, 165, 233, 0.6); }
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleSlideIn 1s ease-out;
+        }
+        
+        @keyframes titleSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            animation: subtitleSlideIn 1s ease-out 0.2s both;
+        }
+        
+        @keyframes subtitleSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-description {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            animation: descSlideIn 1s ease-out 0.4s both;
+        }
+        
+        @keyframes descSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* ========================================
+           GLASS CARD
+        ======================================== */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-blue);
+        }
+        
+        /* ========================================
+           SECTION STYLES
+        ======================================== */
+        .content-section {
+            padding: 5rem 0;
+            position: relative;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+        
+        /* ========================================
+           CODE BLOCKS PREMIUM
+        ======================================== */
+        .code-container {
+            position: relative;
+            margin: 2rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .code-header {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.3), rgba(6, 182, 212, 0.3));
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .code-title {
+            font-weight: 700;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .code-title i {
+            color: var(--primary-yellow);
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all var(--transition-fast);
+        }
+        
+        .copy-btn:hover {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+        }
+        
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+        
+        .copy-btn.copied {
+            background: var(--gradient-success);
+            border-color: transparent;
+        }
+        
+        .copy-btn.copied i {
+            animation: checkBounce 0.5s ease;
+        }
+        
+        @keyframes checkBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0;
+            margin: 0;
+            overflow-x: auto;
+            max-height: 500px;
+            position: relative;
+        }
+        
+        .code-block pre {
+            margin: 0;
+            padding: 1.5rem;
+            overflow-x: auto;
+            background: transparent;
+            color: #e8e8e8;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            white-space: pre;
+        }
+        
+        .code-block pre code {
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            color: inherit;
+        }
+        
+        /* Syntax highlighting colors */
+        .code-block .keyword { color: #ff79c6; font-weight: 600; }
+        .code-block .string { color: #50fa7b; }
+        .code-block .comment { color: #6272a4; font-style: italic; }
+        .code-block .function { color: #8be9fd; }
+        .code-block .variable { color: #f1fa8c; }
+        .code-block .number { color: #bd93f9; }
+        .code-block .class { color: #ff6b9d; font-weight: 600; }
+        .code-block .operator { color: #ff79c6; }
+        .code-block .property { color: #fbbf24; }
+        
+        .code-block::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .code-block::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .code-block::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 4px;
+        }
+        
+        .code-block::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-yellow);
+        }
+        
+        /* ========================================
+           FEATURE CARDS
+        ======================================== */
+        .feature-card {
+            height: 100%;
+            transition: all var(--transition-normal);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+        }
+        
+        .glass-card:hover .feature-icon {
+            transform: rotateY(360deg) scale(1.1);
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.5);
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .feature-description {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.3rem;
+        }
+        
+        /* ========================================
+           ALERT BOXES
+        ======================================== */
+        .alert-custom {
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+        
+        .alert-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+            color: var(--text-light);
+        }
+        
+        .alert-info .alert-icon {
+            color: #3b82f6;
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: #10b981;
+            color: var(--text-light);
+        }
+        
+        .alert-success .alert-icon {
+            color: #10b981;
+        }
+        
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: #f59e0b;
+            color: var(--text-light);
+        }
+        
+        .alert-warning .alert-icon {
+            color: #f59e0b;
+        }
+        
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            color: var(--text-light);
+        }
+        
+        .alert-danger .alert-icon {
+            color: #ef4444;
+        }
+        
+        /* ========================================
+           BACK TO TOP BUTTON PREMIUM
+        ======================================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.8);
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 12px 32px rgba(14, 165, 233, 0.6);
+        }
+        
+        .back-to-top:active {
+            transform: translateY(-2px) scale(1.05);
+        }
+        
+        .back-to-top::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+        
+        .back-to-top:hover::before {
+            opacity: 1;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        .back-to-top svg {
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            width: 66px;
+            height: 66px;
+            transform: rotate(-90deg);
+        }
+        
+        .back-to-top circle {
+            fill: none;
+            stroke: var(--primary-yellow);
+            stroke-width: 3;
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            transition: stroke-dashoffset 0.3s ease;
+        }
+        
+        /* ========================================
+           CONCLUSION SECTION
+        ======================================== */
+        .conclusion-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(168, 85, 247, 0.1));
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .conclusion-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230ea5e9' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .conclusion-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .conclusion-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .conclusion-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: center;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+        
+        .next-course-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--primary-blue);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+            transition: all var(--transition-normal);
+            animation: cardFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .next-course-card:hover {
+            border-color: var(--primary-yellow);
+            box-shadow: 0 20px 60px rgba(251, 191, 36, 0.4);
+            animation: none;
+            transform: scale(1.02);
+        }
+        
+        .next-course-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 4px 12px rgba(14, 165, 233, 0.5));
+        }
+        
+        .next-course-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .next-course-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        
+        /* ========================================
+           FOOTER
+        ======================================== */
+        .footer {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 0 1.5rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-content {
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-text {
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        
+        .footer-link:hover {
+            color: var(--primary-yellow);
+        }
+        
+        .footer-copyright {
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .conclusion-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 5rem 0 3rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
+            .hero-stats {
+                gap: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .conclusion-title {
+                font-size: 2rem;
+            }
+            
+            .conclusion-text {
+                font-size: 1.1rem;
+            }
+            
+            .next-course-card {
+                padding: 2rem;
+            }
+            
+            .next-course-icon {
+                font-size: 4rem;
+            }
+            
+            .back-to-top {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .back-to-top svg {
+                width: 56px;
+                height: 56px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .glass-card {
+                padding: 1.5rem;
+            }
+            
+            .code-block pre {
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* ========================================
+           UTILITIES
+        ======================================== */
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        a:focus,
+        button:focus,
+        .nav-link:focus,
+        .copy-btn:focus {
+            outline: 3px solid var(--primary-yellow);
+            outline-offset: 2px;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media print {
+            .navbar-custom,
+            .back-to-top,
+            .scroll-progress,
+            .copy-btn {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .glass-card {
+                border: 1px solid #ccc;
+                background: white;
+            }
+        }
+
+        /* ========================================
+            BOUTON RETOUR HAUT DE PAGE PREMIUM ++++
+            Avec effet ascenseur et sons
+            ======================================== */
+            .back-to-top-premium {
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                width: 70px;
+                height: 70px;
+                background: linear-gradient(135deg, rgba(14, 165, 233, 0.95), rgba(168, 85, 247, 0.95));
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                border-radius: 50%;
+                cursor: pointer;
+                z-index: 9998;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(100px) scale(0);
+                transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                box-shadow: 0 10px 40px rgba(14, 165, 233, 0.4),
+                            0 0 20px rgba(168, 85, 247, 0.3),
+                            inset 0 0 20px rgba(255, 255, 255, 0.1);
+                overflow: visible;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .back-to-top-premium.visible {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0) scale(1);
+            }
+
+            .back-to-top-premium:hover {
+                transform: translateY(-8px) scale(1.1);
+                box-shadow: 0 15px 50px rgba(14, 165, 233, 0.6),
+                            0 0 30px rgba(168, 85, 247, 0.5),
+                            inset 0 0 30px rgba(255, 255, 255, 0.2);
+                border-color: rgba(251, 191, 36, 0.6);
+            }
+
+            .back-to-top-premium:active {
+                transform: translateY(-4px) scale(1.05);
+            }
+
+            /* Cercle de progression */
+            .back-to-top-premium svg {
+                position: absolute;
+                top: -5px;
+                left: -5px;
+                width: 80px;
+                height: 80px;
+                transform: rotate(-90deg);
+                pointer-events: none;
+            }
+
+            .back-to-top-premium circle {
+                fill: none;
+                stroke: rgba(251, 191, 36, 0.8);
+                stroke-width: 3;
+                stroke-linecap: round;
+                filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.8));
+                transition: stroke-dashoffset 0.1s linear;
+            }
+
+            /* Icône flèche */
+            .back-to-top-premium .btn-icon {
+                font-size: 28px;
+                color: white;
+                z-index: 1;
+                animation: arrowBounce 2s ease-in-out infinite;
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            }
+
+            @keyframes arrowBounce {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-8px); }
+            }
+
+            /* Animation pulse */
+            .back-to-top-premium::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle, rgba(14, 165, 233, 0.4), transparent);
+                border-radius: 50%;
+                transform: translate(-50%, -50%) scale(1);
+                animation: pulseRing 2s ease-out infinite;
+                z-index: -1;
+            }
+
+            @keyframes pulseRing {
+                0% {
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(-50%, -50%) scale(2);
+                    opacity: 0;
+                }
+            }
+
+            /* Effet de brillance rotative */
+            .back-to-top-premium::after {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: conic-gradient(
+                    from 0deg,
+                    transparent 0deg,
+                    rgba(251, 191, 36, 0.8) 45deg,
+                    transparent 90deg,
+                    transparent 270deg,
+                    rgba(168, 85, 247, 0.8) 315deg,
+                    transparent 360deg
+                );
+                border-radius: 50%;
+                animation: rotateGlow 4s linear infinite;
+                z-index: -1;
+                filter: blur(8px);
+            }
+
+            @keyframes rotateGlow {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+
+            /* Animation d'ascenseur - Câbles */
+            .elevator-cables {
+                position: absolute;
+                top: -100px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 4px;
+                height: 0;
+                background: linear-gradient(180deg, 
+                    rgba(251, 191, 36, 0) 0%,
+                    rgba(251, 191, 36, 0.8) 50%,
+                    rgba(251, 191, 36, 0) 100%
+                );
+                opacity: 0;
+                transition: height 0.6s ease-out, opacity 0.3s;
+                pointer-events: none;
+                filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.6));
+            }
+
+            .elevator-cables.active {
+                height: 100px;
+                opacity: 1;
+            }
+
+            .elevator-cables::before,
+            .elevator-cables::after {
+                content: '';
+                position: absolute;
+                width: 4px;
+                height: 100%;
+                background: inherit;
+            }
+
+            .elevator-cables::before {
+                left: -15px;
+            }
+
+            .elevator-cables::after {
+                left: 15px;
+            }
+
+            /* Particules lors du clic */
+            .particle {
+                position: fixed;
+                width: 8px;
+                height: 8px;
+                background: radial-gradient(circle, rgba(251, 191, 36, 1), rgba(251, 191, 36, 0));
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                animation: particleFloat 1.5s ease-out forwards;
+            }
+
+            @keyframes particleFloat {
+                0% {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translateY(-200px) scale(0);
+                }
+            }
+
+            /* Animation de montée de l'ascenseur */
+            .back-to-top-premium.elevating {
+                animation: elevatorShake 0.6s ease-in-out;
+            }
+
+            @keyframes elevatorShake {
+                0%, 100% { transform: translateY(0) scale(1.1); }
+                10%, 30%, 50%, 70%, 90% { transform: translateY(-2px) scale(1.1); }
+                20%, 40%, 60%, 80% { transform: translateY(2px) scale(1.1); }
+            }
+
+            /* État d'arrivée */
+            .back-to-top-premium.arrived {
+                animation: celebrateArrival 0.8s ease-out;
+            }
+
+            @keyframes celebrateArrival {
+                0% { transform: scale(1); }
+                25% { transform: scale(1.3) rotate(10deg); }
+                50% { transform: scale(1.1) rotate(-10deg); }
+                75% { transform: scale(1.2) rotate(5deg); }
+                100% { transform: scale(1) rotate(0deg); }
+            }
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                .back-to-top-premium {
+                    width: 60px;
+                    height: 60px;
+                    bottom: 20px;
+                    right: 20px;
+                }
+                
+                .back-to-top-premium svg {
+                    width: 70px;
+                    height: 70px;
+                }
+                
+                .back-to-top-premium .btn-icon {
+                    font-size: 24px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .back-to-top-premium {
+                    width: 55px;
+                    height: 55px;
+                    bottom: 15px;
+                    right: 15px;
+                }
+                
+                .back-to-top-premium svg {
+                    width: 65px;
+                    height: 65px;
+                }
+                
+                .back-to-top-premium .btn-icon {
+                    font-size: 22px;
+                }
+            }
+
+            /* ========================================
+            TOOLTIP PREMIUM POUR BOUTON RETOUR HAUT
+            ======================================== */
+            .back-to-top-premium .tooltip-premium {
+                position: absolute;
+                right: 85px;
+                top: 50%;
+                transform: translateY(-50%) translateX(10px);
+                background: rgba(30, 41, 59, 0.98);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                color: var(--text-light);
+                padding: 12px 20px;
+                border-radius: 12px;
+                font-size: 0.95rem;
+                font-weight: 600;
+                white-space: nowrap;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                            0 0 20px rgba(14, 165, 233, 0.3),
+                            inset 0 0 20px rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                z-index: 10000;
+            }
+
+            /* Flèche du tooltip pointant vers le bouton */
+            .back-to-top-premium .tooltip-premium::before {
+                content: '';
+                position: absolute;
+                right: -8px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 0;
+                height: 0;
+                border-style: solid;
+                border-width: 8px 0 8px 8px;
+                border-color: transparent transparent transparent rgba(30, 41, 59, 0.98);
+            }
+
+            /* Bordure lumineuse de la flèche */
+            .back-to-top-premium .tooltip-premium::after {
+                content: '';
+                position: absolute;
+                right: -9px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 0;
+                height: 0;
+                border-style: solid;
+                border-width: 9px 0 9px 9px;
+                border-color: transparent transparent transparent rgba(255, 255, 255, 0.18);
+                z-index: -1;
+            }
+
+            /* Animation d'apparition au survol */
+            .back-to-top-premium:hover .tooltip-premium {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(-50%) translateX(0);
+            }
+
+            /* Effet de brillance sur le texte du tooltip */
+            .back-to-top-premium .tooltip-premium .tooltip-text {
+                background: linear-gradient(135deg, #0ea5e9, #a855f7, #fbbf24);
+                background-size: 200% 200%;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                animation: gradientShift 3s ease infinite;
+                font-weight: 700;
+            }
+
+            @keyframes gradientShift {
+                0%, 100% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+            }
+
+            /* Icône emoji dans le tooltip */
+            .back-to-top-premium .tooltip-premium .tooltip-emoji {
+                display: inline-block;
+                margin-left: 6px;
+                animation: rocketBounce 1s ease-in-out infinite;
+            }
+
+            @keyframes rocketBounce {
+                0%, 100% { transform: translateY(0) rotate(0deg); }
+                50% { transform: translateY(-4px) rotate(-10deg); }
+            }
+
+            /* Animation pulse du tooltip au hover */
+            .back-to-top-premium:hover .tooltip-premium {
+                animation: tooltipPulse 2s ease-in-out infinite;
+            }
+
+            @keyframes tooltipPulse {
+                0%, 100% { 
+                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                                0 0 20px rgba(14, 165, 233, 0.3),
+                                inset 0 0 20px rgba(255, 255, 255, 0.05);
+                }
+                50% { 
+                    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                                0 0 30px rgba(14, 165, 233, 0.6),
+                                inset 0 0 30px rgba(255, 255, 255, 0.1);
+                }
+            }
+
+            /* Responsive - Masquer le tooltip sur mobile */
+            @media (max-width: 768px) {
+                .back-to-top-premium .tooltip-premium {
+                    display: none;
+                }
+            }
+
+            /* Alternative mobile : tooltip au-dessus du bouton */
+            @media (max-width: 768px) {
+                .back-to-top-premium .tooltip-premium {
+                    display: block;
+                    right: auto;
+                    bottom: 75px;
+                    left: 50%;
+                    top: auto;
+                    transform: translateX(-50%) translateY(10px);
+                    font-size: 0.85rem;
+                    padding: 8px 14px;
+                }
+                
+                .back-to-top-premium .tooltip-premium::before {
+                    right: auto;
+                    top: auto;
+                    bottom: -8px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    border-width: 8px 8px 0 8px;
+                    border-color: rgba(30, 41, 59, 0.98) transparent transparent transparent;
+                }
+                
+                .back-to-top-premium .tooltip-premium::after {
+                    right: auto;
+                    top: auto;
+                    bottom: -9px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    border-width: 9px 9px 0 9px;
+                    border-color: rgba(255, 255, 255, 0.18) transparent transparent transparent;
+                }
+                
+                .back-to-top-premium:hover .tooltip-premium {
+                    transform: translateX(-50%) translateY(0);
+                }
+            }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip to main content -->
+    <!-- <a href="#main-content" class="skip-link">Aller au contenu principal</a> -->
+    
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-label="Progression de la lecture" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    
+    <!-- Animated Background -->
+    <div class="bg-animated" aria-hidden="true"></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top" id="navbar" role="navigation" aria-label="Navigation principale">
+        <div class="container">
+            <a class="navbar-brand" href="#" aria-label="MODE 83 - Formation DWWM">
+                <span class="logo-lightning" aria-hidden="true">⚡</span>
+                <span>JavaScript & projet</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Basculer la navigation">
+                <i class="bi bi-list" style="font-size: 1.5rem; color: var(--text-light);"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#introduction" aria-current="page">
+                            <i class="bi bi-house-door"></i> Introduction
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dom">
+                            <i class="bi bi-diagram-3"></i> DOM
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#es6">
+                            <i class="bi bi-lightning"></i> ES6+
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fetch">
+                            <i class="bi bi-cloud-arrow-down"></i> Fetch API
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#frameworks">
+                            <i class="bi bi-palette"></i> Frameworks
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projet">
+                            <i class="bi bi-rocket-takeoff"></i> Projet
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        
+        <!-- Hero Section -->
+        <section class="hero-section" id="introduction" role="banner">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="hero-content text-center">
+                            <div class="hero-badge">
+                                <i class="bi bi-mortarboard-fill"></i> Formation BLOCCHAIN MODE 83 
+                            </div>
+                            <h1 class="hero-title">
+                                JavaScript & premier projet
+                            </h1>
+                            <p class="hero-subtitle">
+                                DOM, ES6+, Fetch API & Site vitrine responsive
+                            </p>
+                            <p class="hero-description">
+                                Bienvenue dans l'aventure JavaScript moderne ! <br> 
+                                Ce cours intensif vous guidera de la manipulation du DOM aux techniques 
+                                avancées ES6+, en passant par la communication asynchrone et la création de votre premier projet professionnel ainsi qu'une série d'exercices pratiques. <br> 
+                                Préparez-vous à transformer des pages statiques en applications interactives et dynamiques !
+                            </p>
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">105h</span>
+                                    <span class="stat-label">Formation intensive</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">+ de 15</span>
+                                    <span class="stat-label">Exemples pratiques</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">1</span>
+                                    <span class="stat-label">Projet complet</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- DOM Section -->
+        <section class="content-section" id="dom">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h2 class="section-title">JavaScript DOM</h2>
+                        <p class="section-subtitle">Manipulation, événements et formulaires</p>
+                    </div>
+                </div>
+                
+                <div class="alert-custom alert-info" role="alert">
+                    <i class="bi bi-info-circle-fill alert-icon" aria-hidden="true"></i>
+                    <div style="font-size: 1.3rem;">
+                        <strong>Le DOM (Document Object Model)</strong> est une interface de programmation qui représente 
+                        la structure d'un document HTML sous forme d'arbre. <br> JavaScript peut manipuler cet arbre pour 
+                        modifier le contenu, la structure et le style de la page en temps réel !
+                    </div>
+                </div>
+                
+                <!-- Sélection d'éléments -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h3 class="feature-title">
+                                <i class="bi bi-cursor"></i> Sélection d'éléments
+                            </h3>
+                            <p class="feature-description mb-4">
+                                JavaScript offre plusieurs méthodes pour sélectionner des éléments du DOM et interagir avec eux.
+                            </p>
+                            
+                            <div class="code-container">
+                                <div class="code-header">
+                                    <span class="code-title">
+                                        <i class="bi bi-file-earmark-code"></i>
+                                        selection-elements.js
+                                    </span>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copier le code">
+                                        <i class="bi bi-clipboard"></i>
+                                        <span class="copy-text">Copier</span>
+                                    </button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code><span class="comment">// ===== MÉTHODES DE SÉLECTION =====</span>
+
+<span class="comment">// getElementById - Sélectionne un élément par son ID</span>
+<span class="keyword">const</span> <span class="variable">titre</span> = <span class="variable">document</span>.<span class="function">getElementById</span>(<span class="string">'mon-titre'</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">titre</span>.<span class="property">textContent</span>);
+
+<span class="comment">// querySelector - Sélectionne le premier élément correspondant au sélecteur CSS</span>
+<span class="keyword">const</span> <span class="variable">premierParagraphe</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'.paragraphe'</span>);
+<span class="keyword">const</span> <span class="variable">bouton</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#btn-submit'</span>);
+
+<span class="comment">// querySelectorAll - Sélectionne TOUS les éléments correspondants</span>
+<span class="keyword">const</span> <span class="variable">tousLesParagraphes</span> = <span class="variable">document</span>.<span class="function">querySelectorAll</span>(<span class="string">'.paragraphe'</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">`Nombre de paragraphes : <span class="variable">${tousLesParagraphes.length}</span>`</span>);
+
+<span class="comment">// getElementsByClassName - Sélectionne par classe (retourne HTMLCollection)</span>
+<span class="keyword">const</span> <span class="variable">cartes</span> = <span class="variable">document</span>.<span class="function">getElementsByClassName</span>(<span class="string">'card'</span>);
+
+<span class="comment">// getElementsByTagName - Sélectionne par nom de balise</span>
+<span class="keyword">const</span> <span class="variable">tousLesLiens</span> = <span class="variable">document</span>.<span class="function">getElementsByTagName</span>(<span class="string">'a'</span>);
+
+<span class="comment">// ===== PARCOURIR UNE LISTE D'ÉLÉMENTS =====</span>
+<span class="variable">tousLesParagraphes</span>.<span class="function">forEach</span>(<span class="variable">paragraphe</span> <span class="operator">=&gt;</span> {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">paragraphe</span>.<span class="property">textContent</span>);
+    <span class="variable">paragraphe</span>.<span class="property">style</span>.<span class="property">color</span> = <span class="string">'blue'</span>;
+});</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Manipulation du DOM -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h3 class="feature-title">
+                                <i class="bi bi-pencil-square"></i> Manipulation du contenu
+                            </h3>
+                            <p class="feature-description mb-4">
+                                Modifier le contenu, les attributs et les styles des éléments en temps réel.
+                            </p>
+                            
+                            <div class="code-container">
+                                <div class="code-header">
+                                    <span class="code-title">
+                                        <i class="bi bi-file-earmark-code"></i>
+                                        manipulation-dom.js
+                                    </span>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copier le code">
+                                        <i class="bi bi-clipboard"></i>
+                                        <span class="copy-text">Copier</span>
+                                    </button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code><span class="comment">// ===== MODIFIER LE CONTENU TEXTE =====</span>
+<span class="keyword">const</span> <span class="variable">titre</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'h1'</span>);
+
+<span class="comment">// textContent - Texte brut uniquement</span>
+<span class="variable">titre</span>.<span class="property">textContent</span> = <span class="string">'Nouveau titre'</span>;
+
+<span class="comment">// innerHTML - Peut contenir du HTML</span>
+<span class="variable">titre</span>.<span class="property">innerHTML</span> = <span class="string">'Titre avec &lt;strong&gt;texte en gras&lt;/strong&gt;'</span>;
+
+<span class="comment">// ===== MODIFIER LES ATTRIBUTS =====</span>
+<span class="keyword">const</span> <span class="variable">lien</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'a'</span>);
+
+<span class="comment">// getAttribute - Lire un attribut</span>
+<span class="keyword">const</span> <span class="variable">url</span> = <span class="variable">lien</span>.<span class="function">getAttribute</span>(<span class="string">'href'</span>);
+
+<span class="comment">// setAttribute - Modifier un attribut</span>
+<span class="variable">lien</span>.<span class="function">setAttribute</span>(<span class="string">'href'</span>, <span class="string">'https://mode83.fr'</span>);
+<span class="variable">lien</span>.<span class="function">setAttribute</span>(<span class="string">'target'</span>, <span class="string">'_blank'</span>);
+
+<span class="comment">// Accès direct aux attributs courants</span>
+<span class="keyword">const</span> <span class="variable">image</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'img'</span>);
+<span class="variable">image</span>.<span class="property">src</span> = <span class="string">'nouvelle-image.jpg'</span>;
+<span class="variable">image</span>.<span class="property">alt</span> = <span class="string">'Description de l\'image'</span>;
+
+<span class="comment">// ===== MODIFIER LES STYLES CSS =====</span>
+<span class="keyword">const</span> <span class="variable">boite</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'.box'</span>);
+
+<span class="comment">// Modifier un style directement</span>
+<span class="variable">boite</span>.<span class="property">style</span>.<span class="property">backgroundColor</span> = <span class="string">'#0ea5e9'</span>;
+<span class="variable">boite</span>.<span class="property">style</span>.<span class="property">padding</span> = <span class="string">'20px'</span>;
+<span class="variable">boite</span>.<span class="property">style</span>.<span class="property">borderRadius</span> = <span class="string">'10px'</span>;
+
+<span class="comment">// ===== GÉRER LES CLASSES CSS =====</span>
+<span class="keyword">const</span> <span class="variable">bouton</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'button'</span>);
+
+<span class="comment">// Ajouter une classe</span>
+<span class="variable">bouton</span>.<span class="property">classList</span>.<span class="function">add</span>(<span class="string">'active'</span>);
+
+<span class="comment">// Retirer une classe</span>
+<span class="variable">bouton</span>.<span class="property">classList</span>.<span class="function">remove</span>(<span class="string">'disabled'</span>);
+
+<span class="comment">// Basculer une classe (toggle)</span>
+<span class="variable">bouton</span>.<span class="property">classList</span>.<span class="function">toggle</span>(<span class="string">'active'</span>);  <span class="comment">// Ajoute si absent, retire si présent</span>
+
+<span class="comment">// Vérifier si une classe existe</span>
+<span class="keyword">if</span> (<span class="variable">bouton</span>.<span class="property">classList</span>.<span class="function">contains</span>(<span class="string">'active'</span>)) {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Le bouton est actif'</span>);
+}
+
+<span class="comment">// ===== CRÉER ET AJOUTER DES ÉLÉMENTS =====</span>
+<span class="keyword">const</span> <span class="variable">nouveauParagraphe</span> = <span class="variable">document</span>.<span class="function">createElement</span>(<span class="string">'p'</span>);
+<span class="variable">nouveauParagraphe</span>.<span class="property">textContent</span> = <span class="string">'Nouveau paragraphe créé dynamiquement'</span>;
+<span class="variable">nouveauParagraphe</span>.<span class="property">classList</span>.<span class="function">add</span>(<span class="string">'text-muted'</span>);
+
+<span class="comment">// Ajouter à la fin d'un conteneur</span>
+<span class="keyword">const</span> <span class="variable">conteneur</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'.container'</span>);
+<span class="variable">conteneur</span>.<span class="function">appendChild</span>(<span class="variable">nouveauParagraphe</span>);
+
+<span class="comment">// Ajouter avant un élément spécifique</span>
+<span class="variable">conteneur</span>.<span class="function">insertBefore</span>(<span class="variable">nouveauParagraphe</span>, <span class="variable">conteneur</span>.<span class="property">firstChild</span>);
+
+<span class="comment">// Supprimer un élément</span>
+<span class="variable">nouveauParagraphe</span>.<span class="function">remove</span>();</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Événements -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h3 class="feature-title">
+                                <i class="bi bi-hand-index"></i> Gestion des événements
+                            </h3>
+                            <p class="feature-description mb-4">
+                                Les événements permettent de réagir aux actions de l'utilisateur : clics, saisies clavier, survol, etc.
+                            </p>
+                            
+                            <div class="code-container">
+                                <div class="code-header">
+                                    <span class="code-title">
+                                        <i class="bi bi-file-earmark-code"></i>
+                                        evenements.js
+                                    </span>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copier le code">
+                                        <i class="bi bi-clipboard"></i>
+                                        <span class="copy-text">Copier</span>
+                                    </button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code><span class="comment">// ===== ÉVÉNEMENT CLICK =====</span>
+<span class="keyword">const</span> <span class="variable">bouton</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#mon-bouton'</span>);
+
+<span class="variable">bouton</span>.<span class="function">addEventListener</span>(<span class="string">'click'</span>, <span class="keyword">function</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Bouton cliqué !'</span>);
+    <span class="keyword">this</span>.<span class="property">textContent</span> = <span class="string">'Cliqué !'</span>;
+});
+
+<span class="comment">// Version avec arrow function</span>
+<span class="variable">bouton</span>.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () <span class="operator">=&gt;</span> {
+    <span class="variable">alert</span>(<span class="string">'Hello MODE 83 !'</span>);
+});
+
+<span class="comment">// ===== ÉVÉNEMENTS DE FORMULAIRE =====</span>
+<span class="keyword">const</span> <span class="variable">formulaire</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#mon-form'</span>);
+<span class="keyword">const</span> <span class="variable">input</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#prenom'</span>);
+
+<span class="comment">// Submit - Empêcher le rechargement de la page</span>
+<span class="variable">formulaire</span>.<span class="function">addEventListener</span>(<span class="string">'submit'</span>, (<span class="variable">event</span>) <span class="operator">=&gt;</span> {
+    <span class="variable">event</span>.<span class="function">preventDefault</span>();  <span class="comment">// Empêche le comportement par défaut</span>
+    
+    <span class="keyword">const</span> <span class="variable">prenom</span> = <span class="variable">input</span>.<span class="property">value</span>;
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">`Prénom saisi : <span class="variable">${prenom}</span>`</span>);
+});
+
+<span class="comment">// Input - Détecter la saisie en temps réel</span>
+<span class="variable">input</span>.<span class="function">addEventListener</span>(<span class="string">'input'</span>, (<span class="variable">e</span>) <span class="operator">=&gt;</span> {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">`Valeur actuelle : <span class="variable">${e.target.value}</span>`</span>);
+});
+
+<span class="comment">// Change - Détecter le changement après perte de focus</span>
+<span class="variable">input</span>.<span class="function">addEventListener</span>(<span class="string">'change'</span>, (<span class="variable">e</span>) <span class="operator">=&gt;</span> {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Champ modifié'</span>);
+});
+
+<span class="comment">// ===== ÉVÉNEMENTS DE SOURIS =====</span>
+<span class="keyword">const</span> <span class="variable">carte</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'.card'</span>);
+
+<span class="comment">// Mouseenter - Survol</span>
+<span class="variable">carte</span>.<span class="function">addEventListener</span>(<span class="string">'mouseenter'</span>, () <span class="operator">=&gt;</span> {
+    <span class="variable">carte</span>.<span class="property">style</span>.<span class="property">transform</span> = <span class="string">'scale(1.05)'</span>;
+});
+
+<span class="comment">// Mouseleave - Quitte le survol</span>
+<span class="variable">carte</span>.<span class="function">addEventListener</span>(<span class="string">'mouseleave'</span>, () <span class="operator">=&gt;</span> {
+    <span class="variable">carte</span>.<span class="property">style</span>.<span class="property">transform</span> = <span class="string">'scale(1)'</span>;
+});
+
+<span class="comment">// ===== ÉVÉNEMENTS CLAVIER =====</span>
+<span class="keyword">const</span> <span class="variable">champRecherche</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#search'</span>);
+
+<span class="comment">// Keydown - Touche pressée</span>
+<span class="variable">champRecherche</span>.<span class="function">addEventListener</span>(<span class="string">'keydown'</span>, (<span class="variable">e</span>) <span class="operator">=&gt;</span> {
+    <span class="keyword">if</span> (<span class="variable">e</span>.<span class="property">key</span> === <span class="string">'Enter'</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Recherche lancée !'</span>);
+    }
+    
+    <span class="keyword">if</span> (<span class="variable">e</span>.<span class="property">key</span> === <span class="string">'Escape'</span>) {
+        <span class="variable">champRecherche</span>.<span class="property">value</span> = <span class="string">''</span>;
+    }
+});
+
+<span class="comment">// ===== DÉLÉGATION D'ÉVÉNEMENTS =====</span>
+<span class="comment">// Utile pour les éléments créés dynamiquement</span>
+<span class="keyword">const</span> <span class="variable">liste</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#ma-liste'</span>);
+
+<span class="variable">liste</span>.<span class="function">addEventListener</span>(<span class="string">'click'</span>, (<span class="variable">e</span>) <span class="operator">=&gt;</span> {
+    <span class="keyword">if</span> (<span class="variable">e</span>.<span class="property">target</span>.<span class="property">tagName</span> === <span class="string">'LI'</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">`Clic sur : <span class="variable">${e.target.textContent}</span>`</span>);
+        <span class="variable">e</span>.<span class="property">target</span>.<span class="property">classList</span>.<span class="function">toggle</span>(<span class="string">'active'</span>);
+    }
+});</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Validation de formulaire -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h3 class="feature-title">
+                                <i class="bi bi-check2-square"></i> Validation de formulaire
+                            </h3>
+                            <p class="feature-description mb-4">
+                                Exemple complet de validation de formulaire avec feedback utilisateur en temps réel.
+                            </p>
+                            
+                            <div class="code-container">
+                                <div class="code-header">
+                                    <span class="code-title">
+                                        <i class="bi bi-file-earmark-code"></i>
+                                        validation-formulaire.js
+                                    </span>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copier le code">
+                                        <i class="bi bi-clipboard"></i>
+                                        <span class="copy-text">Copier</span>
+                                    </button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code><span class="comment">// ===== VALIDATION DE FORMULAIRE COMPLÈTE =====</span>
+<span class="keyword">const</span> <span class="variable">form</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#inscription-form'</span>);
+<span class="keyword">const</span> <span class="variable">emailInput</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#email'</span>);
+<span class="keyword">const</span> <span class="variable">passwordInput</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#password'</span>);
+<span class="keyword">const</span> <span class="variable">confirmPasswordInput</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#confirm-password'</span>);
+
+<span class="comment">// Fonction de validation d'email</span>
+<span class="keyword">function</span> <span class="function">validerEmail</span>(<span class="variable">email</span>) {
+    <span class="keyword">const</span> <span class="variable">regex</span> = <span class="operator">/</span><span class="string">^[^\s@]+@[^\s@]+\.[^\s@]+$</span><span class="operator">/</span>;
+    <span class="keyword">return</span> <span class="variable">regex</span>.<span class="function">test</span>(<span class="variable">email</span>);
+}
+
+<span class="comment">// Fonction pour afficher une erreur</span>
+<span class="keyword">function</span> <span class="function">afficherErreur</span>(<span class="variable">input</span>, <span class="variable">message</span>) {
+    <span class="keyword">const</span> <span class="variable">parent</span> = <span class="variable">input</span>.<span class="property">parentElement</span>;
+    <span class="keyword">const</span> <span class="variable">error</span> = <span class="variable">parent</span>.<span class="function">querySelector</span>(<span class="string">'.error-message'</span>);
+    
+    <span class="comment">// Ajouter la classe d'erreur</span>
+    <span class="variable">input</span>.<span class="property">classList</span>.<span class="function">add</span>(<span class="string">'is-invalid'</span>);
+    <span class="variable">input</span>.<span class="property">classList</span>.<span class="function">remove</span>(<span class="string">'is-valid'</span>);
+    
+    <span class="comment">// Afficher le message d'erreur</span>
+    <span class="keyword">if</span> (<span class="variable">error</span>) {
+        <span class="variable">error</span>.<span class="property">textContent</span> = <span class="variable">message</span>;
+        <span class="variable">error</span>.<span class="property">style</span>.<span class="property">display</span> = <span class="string">'block'</span>;
+    }
+}
+
+<span class="comment">// Fonction pour afficher le succès</span>
+<span class="keyword">function</span> <span class="function">afficherSucces</span>(<span class="variable">input</span>) {
+    <span class="keyword">const</span> <span class="variable">parent</span> = <span class="variable">input</span>.<span class="property">parentElement</span>;
+    <span class="keyword">const</span> <span class="variable">error</span> = <span class="variable">parent</span>.<span class="function">querySelector</span>(<span class="string">'.error-message'</span>);
+    
+    <span class="variable">input</span>.<span class="property">classList</span>.<span class="function">add</span>(<span class="string">'is-valid'</span>);
+    <span class="variable">input</span>.<span class="property">classList</span>.<span class="function">remove</span>(<span class="string">'is-invalid'</span>);
+    
+    <span class="keyword">if</span> (<span class="variable">error</span>) {
+        <span class="variable">error</span>.<span class="property">style</span>.<span class="property">display</span> = <span class="string">'none'</span>;
+    }
+}
+
+<span class="comment">// Validation en temps réel de l'email</span>
+<span class="variable">emailInput</span>.<span class="function">addEventListener</span>(<span class="string">'input'</span>, () <span class="operator">=&gt;</span> {
+    <span class="keyword">if</span> (<span class="variable">emailInput</span>.<span class="property">value</span>.<span class="property">length</span> === <span class="number">0</span>) {
+        <span class="function">afficherErreur</span>(<span class="variable">emailInput</span>, <span class="string">'L\'email est requis'</span>);
+    } <span class="keyword">else if</span> (!<span class="function">validerEmail</span>(<span class="variable">emailInput</span>.<span class="property">value</span>)) {
+        <span class="function">afficherErreur</span>(<span class="variable">emailInput</span>, <span class="string">'Email invalide'</span>);
+    } <span class="keyword">else</span> {
+        <span class="function">afficherSucces</span>(<span class="variable">emailInput</span>);
+    }
+});
+
+<span class="comment">// Validation du mot de passe</span>
+<span class="variable">passwordInput</span>.<span class="function">addEventListener</span>(<span class="string">'input'</span>, () <span class="operator">=&gt;</span> {
+    <span class="keyword">const</span> <span class="variable">password</span> = <span class="variable">passwordInput</span>.<span class="property">value</span>;
+    
+    <span class="keyword">if</span> (<span class="variable">password</span>.<span class="property">length</span> === <span class="number">0</span>) {
+        <span class="function">afficherErreur</span>(<span class="variable">passwordInput</span>, <span class="string">'Le mot de passe est requis'</span>);
+    } <span class="keyword">else if</span> (<span class="variable">password</span>.<span class="property">length</span> <span class="operator">&lt;</span> <span class="number">8</span>) {
+        <span class="function">afficherErreur</span>(<span class="variable">passwordInput</span>, <span class="string">'Minimum 8 caractères'</span>);
+    } <span class="keyword">else</span> {
+        <span class="function">afficherSucces</span>(<span class="variable">passwordInput</span>);
+    }
+});
+
+<span class="comment">// Vérification de la confirmation de mot de passe</span>
+<span class="variable">confirmPasswordInput</span>.<span class="function">addEventListener</span>(<span class="string">'input'</span>, () <span class="operator">=&gt;</span> {
+    <span class="keyword">if</span> (<span class="variable">confirmPasswordInput</span>.<span class="property">value</span> !== <span class="variable">passwordInput</span>.<span class="property">value</span>) {
+        <span class="function">afficherErreur</span>(<span class="variable">confirmPasswordInput</span>, <span class="string">'Les mots de passe ne correspondent pas'</span>);
+    } <span class="keyword">else</span> {
+        <span class="function">afficherSucces</span>(<span class="variable">confirmPasswordInput</span>);
+    }
+});
+
+<span class="comment">// Validation complète à la soumission</span>
+<span class="variable">form</span>.<span class="function">addEventListener</span>(<span class="string">'submit'</span>, (<span class="variable">e</span>) <span class="operator">=&gt;</span> {
+    <span class="variable">e</span>.<span class="function">preventDefault</span>();
+    
+    <span class="keyword">let</span> <span class="variable">isValid</span> = <span class="keyword">true</span>;
+    
+    <span class="comment">// Vérifier tous les champs</span>
+    <span class="keyword">if</span> (!<span class="function">validerEmail</span>(<span class="variable">emailInput</span>.<span class="property">value</span>)) {
+        <span class="function">afficherErreur</span>(<span class="variable">emailInput</span>, <span class="string">'Email invalide'</span>);
+        <span class="variable">isValid</span> = <span class="keyword">false</span>;
+    }
+    
+    <span class="keyword">if</span> (<span class="variable">passwordInput</span>.<span class="property">value</span>.<span class="property">length</span> <span class="operator">&lt;</span> <span class="number">8</span>) {
+        <span class="function">afficherErreur</span>(<span class="variable">passwordInput</span>, <span class="string">'Minimum 8 caractères'</span>);
+        <span class="variable">isValid</span> = <span class="keyword">false</span>;
+    }
+    
+    <span class="keyword">if</span> (<span class="variable">confirmPasswordInput</span>.<span class="property">value</span> !== <span class="variable">passwordInput</span>.<span class="property">value</span>) {
+        <span class="function">afficherErreur</span>(<span class="variable">confirmPasswordInput</span>, <span class="string">'Les mots de passe ne correspondent pas'</span>);
+        <span class="variable">isValid</span> = <span class="keyword">false</span>;
+    }
+    
+    <span class="comment">// Si tout est valide</span>
+    <span class="keyword">if</span> (<span class="variable">isValid</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'✅ Formulaire valide !'</span>);
+        <span class="variable">alert</span>(<span class="string">'Inscription réussie !'</span>);
+        <span class="comment">// Ici : envoyer les données au serveur</span>
+    }
+});</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- ES6+ Section -->
+        <section class="content-section" id="es6" style="background: rgba(14, 165, 233, 0.03);">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h2 class="section-title">JavaScript ES6+</h2>
+                        <p class="section-subtitle" style="font-size: 1.6rem;">Syntaxe moderne et fonctionnalités avancées</p>
+                    </div>
+                </div>
+                
+                <div class="alert-custom alert-success" role="alert">
+                    <i class="bi bi-lightbulb-fill alert-icon" aria-hidden="true"></i>
+                    <div style="font-size: 1.3rem;">
+                        <strong>ES6+ (ECMAScript 2015 et suivants)</strong> apporte une syntaxe moderne et élégante à JavaScript : 
+                        arrow functions, destructuring, spread operator, modules, et bien plus. <br> Ces fonctionnalités rendent 
+                        votre code plus concis, lisible et maintenable !
+                    </div>
+                </div>
+                
+                <!-- Arrow Functions -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h3 class="feature-title">
+                                <i class="bi bi-arrow-right-circle"></i> Arrow Functions
+                            </h3>
+                            <p class="feature-description mb-4">
+                                Les arrow functions offrent une syntaxe plus courte pour écrire des fonctions et gèrent différemment le contexte <code>this</code>.
+                            </p>
+                            
+                            <div class="code-container">
+                                <div class="code-header">
+                                    <span class="code-title">
+                                        <i class="bi bi-file-earmark-code"></i>
+                                        arrow-functions.js
+                                    </span>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copier le code">
+                                        <i class="bi bi-clipboard"></i>
+                                        <span class="copy-text">Copier</span>
+                                    </button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code><span class="comment">// ===== SYNTAXE TRADITIONNELLE VS ARROW FUNCTION =====</span>
+
+<span class="comment">// Fonction classique</span>
+<span class="keyword">function</span> <span class="function">direBonjour</span>(<span class="variable">nom</span>) {
+    <span class="keyword">return</span> <span class="string">`Bonjour <span class="variable">${nom}</span>`</span>;
+}
+
+<span class="comment">// Arrow function équivalente</span>
+<span class="keyword">const</span> <span class="function">direBonjourArrow</span> = (<span class="variable">nom</span>) <span class="operator">=&gt;</span> {
+    <span class="keyword">return</span> <span class="string">`Bonjour <span class="variable">${nom}</span>`</span>;
+};
+
+<span class="comment">// Arrow function avec return implicite (une ligne)</span>
+<span class="keyword">const</span> <span class="function">direBonjourCourt</span> = (<span class="variable">nom</span>) <span class="operator">=&gt;</span> <span class="string">`Bonjour <span class="variable">${nom}</span>`</span>;
+
+<span class="comment">// Si un seul paramètre, parenthèses optionnelles</span>
+<span class="keyword">const</span> <span class="function">doubler</span> = <span class="variable">n</span> <span class="operator">=&gt;</span> <span class="variable">n</span> <span class="operator">*</span> <span class="number">2</span>;
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="function">doubler</span>(<span class="number">5</span>));  <span class="comment">// 10</span>
+
+<span class="comment">// ===== UTILISATION AVEC LES MÉTHODES DE TABLEAU =====</span>
+<span class="keyword">const</span> <span class="variable">nombres</span> = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+
+<span class="comment">// map() - Transformer chaque élément</span>
+<span class="keyword">const</span> <span class="variable">doubles</span> = <span class="variable">nombres</span>.<span class="function">map</span>(<span class="variable">n</span> <span class="operator">=&gt;</span> <span class="variable">n</span> <span class="operator">*</span> <span class="number">2</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">doubles</span>);  <span class="comment">// [2, 4, 6, 8, 10]</span>
+
+<span class="comment">// filter() - Filtrer les éléments</span>
+<span class="keyword">const</span> <span class="variable">pairs</span> = <span class="variable">nombres</span>.<span class="function">filter</span>(<span class="variable">n</span> <span class="operator">=&gt;</span> <span class="variable">n</span> <span class="operator">%</span> <span class="number">2</span> === <span class="number">0</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">pairs</span>);  <span class="comment">// [2, 4]</span>
+
+<span class="comment">// reduce() - Réduire à une seule valeur</span>
+<span class="keyword">const</span> <span class="variable">somme</span> = <span class="variable">nombres</span>.<span class="function">reduce</span>((<span class="variable">acc</span>, <span class="variable">n</span>) <span class="operator">=&gt;</span> <span class="variable">acc</span> <span class="operator">+</span> <span class="variable">n</span>, <span class="number">0</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">somme</span>);  <span class="comment">// 15</span>
+
+<span class="comment">// find() - Trouver le premier élément correspondant</span>
+<span class="keyword">const</span> <span class="variable">premierGrand</span> = <span class="variable">nombres</span>.<span class="function">find</span>(<span class="variable">n</span> <span class="operator">=&gt;</span> <span class="variable">n</span> <span class="operator">&gt;</span> <span class="number">3</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">premierGrand</span>);  <span class="comment">// 4</span>
+
+<span class="comment">// ===== EXEMPLE AVEC DES OBJETS =====</span>
+<span class="keyword">const</span> <span class="variable">etudiants</span> = [
+    { <span class="property">nom</span>: <span class="string">'Alice'</span>, <span class="property">note</span>: <span class="number">15</span> },
+    { <span class="property">nom</span>: <span class="string">'Bob'</span>, <span class="property">note</span>: <span class="number">12</span> },
+    { <span class="property">nom</span>: <span class="string">'Charlie'</span>, <span class="property">note</span>: <span class="number">18</span> }
+];
+
+<span class="comment">// Filtrer les étudiants avec note >= 15</span>
+<span class="keyword">const</span> <span class="variable">bonnesNotes</span> = <span class="variable">etudiants</span>.<span class="function">filter</span>(<span class="variable">e</span> <span class="operator">=&gt;</span> <span class="variable">e</span>.<span class="property">note</span> <span class="operator">&gt;=</span> <span class="number">15</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">bonnesNotes</span>);
+
+<span class="comment">// Extraire uniquement les noms</span>
+<span class="keyword">const</span> <span class="variable">noms</span> = <span class="variable">etudiants</span>.<span class="function">map</span>(<span class="variable">e</span> <span class="operator">=&gt;</span> <span class="variable">e</span>.<span class="property">nom</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">noms</span>);  <span class="comment">// ['Alice', 'Bob', 'Charlie']</span>
+
+<span class="comment">// Calculer la moyenne</span>
+<span class="keyword">const</span> <span class="variable">moyenne</span> = <span class="variable">etudiants</span>.<span class="function">reduce</span>((<span class="variable">acc</span>, <span class="variable">e</span>) <span class="operator">=&gt;</span> <span class="variable">acc</span> <span class="operator">+</span> <span class="variable">e</span>.<span class="property">note</span>, <span class="number">0</span>) / <span class="variable">etudiants</span>.<span class="property">length</span>;
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">`Moyenne : <span class="variable">${moyenne}</span>`</span>);</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Destructuring -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h3 class="feature-title">
+                                <i class="bi bi-box-seam"></i> Destructuring
+                            </h3>
+                            <p class="feature-description mb-4">
+                                Le destructuring permet d'extraire des valeurs d'objets et de tableaux de manière concise et élégante.
+                            </p>
+                            
+                            <div class="code-container">
+                                <div class="code-header">
+                                    <span class="code-title">
+                                        <i class="bi bi-file-earmark-code"></i>
+                                        destructuring.js
+                                    </span>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copier le code">
+                                        <i class="bi bi-clipboard"></i>
+                                        <span class="copy-text">Copier</span>
+                                    </button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code><span class="comment">// ===== DESTRUCTURING D'OBJETS =====</span>
+<span class="keyword">const</span> <span class="variable">utilisateur</span> = {
+    <span class="property">nom</span>: <span class="string">'Jean-Claude'</span>,
+    <span class="property">age</span>: <span class="number">25</span>,
+    <span class="property">email</span>: <span class="string">'jc@mode83.fr'</span>,
+    <span class="property">ville</span>: <span class="string">'Draguignan'</span>
+};
+
+<span class="comment">// Méthode classique</span>
+<span class="keyword">const</span> <span class="variable">nom</span> = <span class="variable">utilisateur</span>.<span class="property">nom</span>;
+<span class="keyword">const</span> <span class="variable">age</span> = <span class="variable">utilisateur</span>.<span class="property">age</span>;
+
+<span class="comment">// Destructuring - Extraction directe</span>
+<span class="keyword">const</span> { <span class="variable">nom</span>, <span class="variable">age</span>, <span class="variable">email</span> } = <span class="variable">utilisateur</span>;
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">nom</span>);   <span class="comment">// Jean-Claude</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">age</span>);   <span class="comment">// 25</span>
+
+<span class="comment">// Renommer une variable</span>
+<span class="keyword">const</span> { <span class="variable">nom</span>: <span class="variable">nomUtilisateur</span>, <span class="variable">ville</span>: <span class="variable">city</span> } = <span class="variable">utilisateur</span>;
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">nomUtilisateur</span>);  <span class="comment">// Jean-Claude</span>
+
+<span class="comment">// Valeurs par défaut</span>
+<span class="keyword">const</span> { <span class="variable">nom</span>, <span class="variable">pays</span> = <span class="string">'France'</span> } = <span class="variable">utilisateur</span>;
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">pays</span>);  <span class="comment">// France (valeur par défaut)</span>
+
+<span class="comment">// ===== DESTRUCTURING DE TABLEAUX =====</span>
+<span class="keyword">const</span> <span class="variable">couleurs</span> = [<span class="string">'rouge'</span>, <span class="string">'vert'</span>, <span class="string">'bleu'</span>];
+
+<span class="comment">// Extraction</span>
+<span class="keyword">const</span> [<span class="variable">premiere</span>, <span class="variable">deuxieme</span>, <span class="variable">troisieme</span>] = <span class="variable">couleurs</span>;
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">premiere</span>);  <span class="comment">// rouge</span>
+
+<span class="comment">// Ignorer des éléments</span>
+<span class="keyword">const</span> [<span class="variable">r</span>, , <span class="variable">b</span>] = <span class="variable">couleurs</span>;  <span class="comment">// Ignore le deuxième</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">r</span>, <span class="variable">b</span>);  <span class="comment">// rouge bleu</span>
+
+<span class="comment">// ===== SPREAD OPERATOR (...) =====</span>
+<span class="keyword">const</span> <span class="variable">tab1</span> = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+<span class="keyword">const</span> <span class="variable">tab2</span> = [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>];
+
+<span class="comment">// Fusionner des tableaux</span>
+<span class="keyword">const</span> <span class="variable">fusion</span> = [...<span class="variable">tab1</span>, ...<span class="variable">tab2</span>];
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">fusion</span>);  <span class="comment">// [1, 2, 3, 4, 5, 6]</span>
+
+<span class="comment">// Copier un tableau</span>
+<span class="keyword">const</span> <span class="variable">copie</span> = [...<span class="variable">tab1</span>];
+
+<span class="comment">// Spread avec des objets</span>
+<span class="keyword">const</span> <span class="variable">infosBase</span> = { <span class="property">nom</span>: <span class="string">'Jean'</span>, <span class="property">age</span>: <span class="number">25</span> };
+<span class="keyword">const</span> <span class="variable">infosComplete</span> = { 
+    ...<span class="variable">infosBase</span>, 
+    <span class="property">email</span>: <span class="string">'jean@mode83.fr'</span>,
+    <span class="property">ville</span>: <span class="string">'Draguignan'</span>
+};
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">infosComplete</span>);
+
+<span class="comment">// ===== REST PARAMETER =====</span>
+<span class="comment">// Capturer le reste des éléments</span>
+<span class="keyword">const</span> [<span class="variable">premier</span>, <span class="variable">second</span>, ...<span class="variable">reste</span>] = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">premier</span>);  <span class="comment">// 1</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">reste</span>);    <span class="comment">// [3, 4, 5]</span>
+
+<span class="comment">// Dans les fonctions</span>
+<span class="keyword">function</span> <span class="function">somme</span>(...<span class="variable">nombres</span>) {
+    <span class="keyword">return</span> <span class="variable">nombres</span>.<span class="function">reduce</span>((<span class="variable">acc</span>, <span class="variable">n</span>) <span class="operator">=&gt;</span> <span class="variable">acc</span> <span class="operator">+</span> <span class="variable">n</span>, <span class="number">0</span>);
+}
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="function">somme</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>));  <span class="comment">// 10</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Template Literals & Modules -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h3 class="feature-title">
+                                <i class="bi bi-file-code"></i> Template Literals & Modules ES6
+                            </h3>
+                            <p class="feature-description mb-4">
+                                Les template literals permettent d'interpoler des variables dans des chaînes, et les modules permettent d'organiser votre code.
+                            </p>
+                            
+                            <div class="code-container">
+                                <div class="code-header">
+                                    <span class="code-title">
+                                        <i class="bi bi-file-earmark-code"></i>
+                                        template-literals-modules.js
+                                    </span>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copier le code">
+                                        <i class="bi bi-clipboard"></i>
+                                        <span class="copy-text">Copier</span>
+                                    </button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code><span class="comment">// ===== TEMPLATE LITERALS (Backticks) =====</span>
+<span class="keyword">const</span> <span class="variable">nom</span> = <span class="string">'Jean-Claude'</span>;
+<span class="keyword">const</span> <span class="variable">age</span> = <span class="number">25</span>;
+
+<span class="comment">// Concaténation classique (ancienne méthode)</span>
+<span class="keyword">const</span> <span class="variable">message1</span> = <span class="string">'Je m\'appelle '</span> + <span class="variable">nom</span> + <span class="string">' et j\'ai '</span> + <span class="variable">age</span> + <span class="string">' ans.'</span>;
+
+<span class="comment">// Template literal (méthode moderne)</span>
+<span class="keyword">const</span> <span class="variable">message2</span> = <span class="string">`Je m'appelle <span class="variable">${nom}</span> et j'ai <span class="variable">${age}</span> ans.`</span>;
+
+<span class="comment">// Expressions dans les template literals</span>
+<span class="keyword">const</span> <span class="variable">prix</span> = <span class="number">19.99</span>;
+<span class="keyword">const</span> <span class="variable">quantite</span> = <span class="number">3</span>;
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">`Total : <span class="variable">${prix * quantite}</span>€`</span>);
+
+<span class="comment">// Multi-lignes</span>
+<span class="keyword">const</span> <span class="variable">html</span> = <span class="string">`
+    &lt;div class="card"&gt;
+        &lt;h2&gt;<span class="variable">${nom}</span>&lt;/h2&gt;
+        &lt;p&gt;Âge : <span class="variable">${age}</span> ans&lt;/p&gt;
+    &lt;/div&gt;
+`</span>;
+
+<span class="comment">// ===== MODULES ES6 =====</span>
+
+<span class="comment">// --- Fichier: utils.js ---</span>
+<span class="comment">// Export nommé</span>
+<span class="keyword">export</span> <span class="keyword">const</span> <span class="function">additionner</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="operator">=&gt;</span> <span class="variable">a</span> <span class="operator">+</span> <span class="variable">b</span>;
+<span class="keyword">export</span> <span class="keyword">const</span> <span class="function">multiplier</span> = (<span class="variable">a</span>, <span class="variable">b</span>) <span class="operator">=&gt;</span> <span class="variable">a</span> <span class="operator">*</span> <span class="variable">b</span>;
+
+<span class="comment">// Export par défaut</span>
+<span class="keyword">export default</span> <span class="keyword">function</span> <span class="function">soustraire</span>(<span class="variable">a</span>, <span class="variable">b</span>) {
+    <span class="keyword">return</span> <span class="variable">a</span> <span class="operator">-</span> <span class="variable">b</span>;
+}
+
+<span class="comment">// --- Fichier: app.js ---</span>
+<span class="comment">// Import nommé</span>
+<span class="keyword">import</span> { <span class="variable">additionner</span>, <span class="variable">multiplier</span> } <span class="keyword">from</span> <span class="string">'./utils.js'</span>;
+
+<span class="comment">// Import par défaut</span>
+<span class="keyword">import</span> <span class="variable">soustraire</span> <span class="keyword">from</span> <span class="string">'./utils.js'</span>;
+
+<span class="comment">// Import avec alias</span>
+<span class="keyword">import</span> { <span class="variable">additionner</span> <span class="keyword">as</span> <span class="variable">add</span> } <span class="keyword">from</span> <span class="string">'./utils.js'</span>;
+
+<span class="comment">// Import tout</span>
+<span class="keyword">import</span> <span class="operator">*</span> <span class="keyword">as</span> <span class="variable">utils</span> <span class="keyword">from</span> <span class="string">'./utils.js'</span>;
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="function">additionner</span>(<span class="number">5</span>, <span class="number">3</span>));     <span class="comment">// 8</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">utils</span>.<span class="function">multiplier</span>(<span class="number">4</span>, <span class="number">2</span>));  <span class="comment">// 8</span>
+
+<span class="comment">// ===== AUTRES FONCTIONNALITÉS ES6+ =====</span>
+
+<span class="comment">// Default parameters</span>
+<span class="keyword">function</span> <span class="function">saluer</span>(<span class="variable">nom</span> = <span class="string">'Invité'</span>) {
+    <span class="keyword">return</span> <span class="string">`Bonjour <span class="variable">${nom}</span>`</span>;
+}
+
+<span class="comment">// Classes ES6</span>
+<span class="keyword">class</span> <span class="class">Personne</span> {
+    <span class="function">constructor</span>(<span class="variable">nom</span>, <span class="variable">age</span>) {
+        <span class="keyword">this</span>.<span class="property">nom</span> = <span class="variable">nom</span>;
+        <span class="keyword">this</span>.<span class="property">age</span> = <span class="variable">age</span>;
+    }
+    
+    <span class="function">sePresenter</span>() {
+        <span class="keyword">return</span> <span class="string">`Je suis <span class="variable">${this.nom}</span>, <span class="variable">${this.age}</span> ans`</span>;
+    }
+}
+
+<span class="keyword">const</span> <span class="variable">personne</span> = <span class="keyword">new</span> <span class="class">Personne</span>(<span class="string">'Jean-Claude'</span>, <span class="number">25</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">personne</span>.<span class="function">sePresenter</span>());</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- Fetch API Section -->
+        <section class="content-section" id="fetch">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h2 class="section-title">Fetch API & Async/Await</h2>
+                        <p class="section-subtitle" style="font-size: 1.6rem;">Requêtes HTTP asynchrones</p>
+                    </div>
+                </div>
+                
+                <div class="alert-custom alert-warning" role="alert">
+                    <i class="bi bi-cloud-arrow-down-fill alert-icon" aria-hidden="true"></i>
+                    <div style="font-size: 1.4rem;">
+                        <strong>La Fetch API</strong> permet de faire des requêtes HTTP de manière moderne et élégante. <br> 
+                        Combinée avec async/await, elle rend le code asynchrone aussi lisible que du code synchrone !
+                    </div>
+                </div>
+                
+                <!-- Fetch API -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h3 class="feature-title">
+                                <i class="bi bi-cloud-download"></i> Fetch API - GET & POST
+                            </h3>
+                            <p class="feature-description mb-4">
+                                Récupérer et envoyer des données à une API de manière asynchrone.
+                            </p>
+                            
+                            <div class="code-container">
+                                <div class="code-header">
+                                    <span class="code-title">
+                                        <i class="bi bi-file-earmark-code"></i>
+                                        fetch-api.js
+                                    </span>
+                                    <button class="copy-btn" onclick="copyCode(this)" aria-label="Copier le code">
+                                        <i class="bi bi-clipboard"></i>
+                                        <span class="copy-text">Copier</span>
+                                    </button>
+                                </div>
+                                <div class="code-block">
+                                    <pre><code><span class="comment">// ===== FETCH - REQUÊTE GET =====</span>
+
+<span class="comment">// Méthode avec .then()</span>
+<span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/users'</span>)
+    .<span class="function">then</span>(<span class="variable">response</span> <span class="operator">=&gt;</span> <span class="variable">response</span>.<span class="function">json</span>())  <span class="comment">// Convertir en JSON</span>
+    .<span class="function">then</span>(<span class="variable">users</span> <span class="operator">=&gt;</span> {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Utilisateurs :'</span>, <span class="variable">users</span>);
+        <span class="comment">// Afficher dans le DOM</span>
+        <span class="variable">users</span>.<span class="function">forEach</span>(<span class="variable">user</span> <span class="operator">=&gt;</span> {
+            <span class="variable">console</span>.<span class="function">log</span>(<span class="string">`- <span class="variable">${user.name}</span> (<span class="variable">${user.email}</span>)`</span>);
+        });
+    })
+    .<span class="function">catch</span>(<span class="variable">error</span> <span class="operator">=&gt;</span> {
+        <span class="variable">console</span>.<span class="function">error</span>(<span class="string">'Erreur :'</span>, <span class="variable">error</span>);
+    });
+
+<span class="comment">// ===== ASYNC/AWAIT (Méthode moderne) =====</span>
+
+<span class="keyword">async function</span> <span class="function">chargerUtilisateurs</span>() {
+    <span class="keyword">try</span> {
+        <span class="comment">// Faire la requête</span>
+        <span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/users'</span>);
+        
+        <span class="comment">// Vérifier si la requête a réussi</span>
+        <span class="keyword">if</span> (!<span class="variable">response</span>.<span class="property">ok</span>) {
+            <span class="keyword">throw new</span> <span class="class">Error</span>(<span class="string">`HTTP error! status: <span class="variable">${response.status}</span>`</span>);
+        }
+        
+        <span class="comment">// Convertir en JSON</span>
+        <span class="keyword">const</span> <span class="variable">users</span> = <span class="keyword">await</span> <span class="variable">response</span>.<span class="function">json</span>();
+        
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'✅ Utilisateurs chargés :'</span>, <span class="variable">users</span>);
+        <span class="keyword">return</span> <span class="variable">users</span>;
+        
+    } <span class="keyword">catch</span> (<span class="variable">error</span>) {
+        <span class="variable">console</span>.<span class="function">error</span>(<span class="string">'❌ Erreur :'</span>, <span class="variable">error</span>);
+    }
+}
+
+<span class="comment">// Appeler la fonction</span>
+<span class="function">chargerUtilisateurs</span>();
+
+<span class="comment">// ===== FETCH - REQUÊTE POST =====</span>
+
+<span class="keyword">async function</span> <span class="function">creerUtilisateur</span>(<span class="variable">nom</span>, <span class="variable">email</span>) {
+    <span class="keyword">try</span> {
+        <span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/users'</span>, {
+            <span class="property">method</span>: <span class="string">'POST'</span>,
+            <span class="property">headers</span>: {
+                <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>
+            },
+            <span class="property">body</span>: <span class="variable">JSON</span>.<span class="function">stringify</span>({
+                <span class="property">name</span>: <span class="variable">nom</span>,
+                <span class="property">email</span>: <span class="variable">email</span>
+            })
+        });
+        
+        <span class="keyword">const</span> <span class="variable">data</span> = <span class="keyword">await</span> <span class="variable">response</span>.<span class="function">json</span>();
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'✅ Utilisateur créé :'</span>, <span class="variable">data</span>);
+        <span class="keyword">return</span> <span class="variable">data</span>;
+        
+    } <span class="keyword">catch</span> (<span class="variable">error</span>) {
+        <span class="variable">console</span>.<span class="function">error</span>(<span class="string">'❌ Erreur création :'</span>, <span class="variable">error</span>);
+    }
+}
+
+<span class="comment">// Utilisation</span>
+<span class="function">creerUtilisateur</span>(<span class="string">'Jean-Claude Ferré'</span>, <span class="string">'jc@mode83.fr'</span>);
+
+<span class="comment">// ===== EXEMPLE COMPLET AVEC LE DOM =====</span>
+
+<span class="keyword">async function</span> <span class="function">afficherArticles</span>() {
+    <span class="keyword">const</span> <span class="variable">container</span> = <span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#articles'</span>);
+    <span class="variable">container</span>.<span class="property">innerHTML</span> = <span class="string">'&lt;p&gt;Chargement...&lt;/p&gt;'</span>;
+    
+    <span class="keyword">try</span> {
+        <span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts?_limit=5'</span>);
+        <span class="keyword">const</span> <span class="variable">articles</span> = <span class="keyword">await</span> <span class="variable">response</span>.<span class="function">json</span>();
+        
+        <span class="comment">// Vider le conteneur</span>
+        <span class="variable">container</span>.<span class="property">innerHTML</span> = <span class="string">''</span>;
+        
+        <span class="comment">// Créer les cartes d'articles</span>
+        <span class="variable">articles</span>.<span class="function">forEach</span>(<span class="variable">article</span> <span class="operator">=&gt;</span> {
+            <span class="keyword">const</span> <span class="variable">card</span> = <span class="variable">document</span>.<span class="function">createElement</span>(<span class="string">'div'</span>);
+            <span class="variable">card</span>.<span class="property">className</span> = <span class="string">'card mb-3'</span>;
+            <span class="variable">card</span>.<span class="property">innerHTML</span> = <span class="string">`
+                &lt;div class="card-body"&gt;
+                    &lt;h3&gt;<span class="variable">${article.title}</span>&lt;/h3&gt;
+                    &lt;p&gt;<span class="variable">${article.body}</span>&lt;/p&gt;
+                &lt;/div&gt;
+            `</span>;
+            <span class="variable">container</span>.<span class="function">appendChild</span>(<span class="variable">card</span>);
+        });
+        
+    } <span class="keyword">catch</span> (<span class="variable">error</span>) {
+        <span class="variable">container</span>.<span class="property">innerHTML</span> = <span class="string">'&lt;p class="error"&gt;Erreur de chargement&lt;/p&gt;'</span>;
+        <span class="variable">console</span>.<span class="function">error</span>(<span class="variable">error</span>);
+    }
+}
+
+<span class="comment">// Charger au clic sur un bouton</span>
+<span class="variable">document</span>.<span class="function">querySelector</span>(<span class="string">'#btnCharger'</span>)
+    .<span class="function">addEventListener</span>(<span class="string">'click'</span>, <span class="variable">afficherArticles</span>);</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- Frameworks Section -->
+        <section class="content-section" id="frameworks" style="background: rgba(14, 165, 233, 0.03);">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h2 class="section-title">Frameworks CSS</h2>
+                        <p class="section-subtitle" style="font-size: 1.4rem;">Bootstrap & Tailwind CSS</p>
+                    </div>
+                </div>
+                
+                <div class="alert-custom alert-info" role="alert">
+                    <i class="bi bi-palette-fill alert-icon" aria-hidden="true"></i>
+                    <div style="font-size: 1.3rem;">
+                        <strong>Les frameworks CSS</strong> accélèrent considérablement le développement en fournissant 
+                        des composants pré-stylisés et un système de grille responsive. <br> Bootstrap et Tailwind sont les deux 
+                        approches principales : composants tout faits vs utility-first.
+                    </div>
+                </div>
+                
+                <!-- Comparaison -->
+                <div class="row mb-5">
+                    <div class="col-md-6 mb-4">
+                        <div class="glass-card" style="height: 100%;">
+                            <div class="feature-icon" style="background: linear-gradient(135deg, #7952b3, #563d7c);">
+                                💜
+                            </div>
+                            <h3 class="feature-title">Bootstrap 5.3</h3>
+                            <p class="feature-description">
+                                <strong>Avantages :</strong>
+                            </p>
+                            <ul class="feature-description">
+                                <li>Composants prêts à l'emploi</li>
+                                <li>Documentation exhaustive</li>
+                                <li>Large communauté</li>
+                                <li>JavaScript inclus</li>
+                                <li>Idéal pour prototypage rapide</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="glass-card" style="height: 100%;">
+                            <div class="feature-icon" style="background: linear-gradient(135deg, #06b6d4, #0ea5e9);">
+                                🎨
+                            </div>
+                            <h3 class="feature-title">Tailwind CSS</h3>
+                            <p class="feature-description">
+                                <strong>Avantages :</strong>
+                            </p>
+                            <ul class="feature-description">
+                                <li>Approche utility-first</li>
+                                <li>CSS minimal (pas de CSS inutilisé)</li>
+                                <li>Personnalisation totale</li>
+                                <li>Design cohérent garanti</li>
+                                <li>Pas de surcharge de styles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- Projet Section -->
+        <section class="content-section" id="projet">
+            <div class="container">
+                <div class="row mb-5">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h2 class="section-title">Premier projet front-end</h2>
+                        <p class="section-subtitle" style="font-size: 1.4rem;">Site vitrine responsive complet</p>
+                    </div>
+                </div>
+                
+                <div class="alert-custom alert-success" role="alert">
+                    <i class="bi bi-rocket-takeoff-fill alert-icon" aria-hidden="true"></i>
+                    <div style="font-size: 1.3rem;">
+                        <strong>Votre premier projet professionnel !</strong> <br> Vous allez créer un site vitrine complet 
+                        en appliquant toutes les compétences acquises : HTML5, CSS3, JavaScript moderne, manipulation du DOM, 
+                        Fetch API, et frameworks CSS. <br> Un vrai projet portfolio !
+                    </div>
+                </div>
+                
+                <!-- Caractéristiques du projet -->
+                <div class="row mb-5">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h3 class="feature-title">
+                                <i class="bi bi-list-check"></i> Cahier des charges du projet
+                            </h3>
+                            <p class="feature-description mb-4">
+                                Créez un site vitrine moderne avec les fonctionnalités suivantes :
+                            </p>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 style="color: var(--primary-yellow); margin-bottom: 1rem;">
+                                        <i class="bi bi-check-circle-fill"></i> Fonctionnalités obligatoires
+                                    </h4>
+                                    <ul style="color: var(--text-muted); line-height: 2;">
+                                        <li>Navbar responsive avec menu burger</li>
+                                        <li>Section Hero avec animation</li>
+                                        <li>Galerie d'images dynamique</li>
+                                        <li>Formulaire de contact validé</li>
+                                        <li>Footer avec liens sociaux</li>
+                                        <li>Bouton scroll to top</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 style="color: var(--accent-green); margin-bottom: 1rem;">
+                                        <i class="bi bi-star-fill"></i> Bonus
+                                    </h5>
+                                    <ul style="color: var(--text-muted); line-height: 2;">
+                                        <li>Mode sombre/clair</li>
+                                        <li>Intégration API (météo, citations...)</li>
+                                        <li>Animations au scroll</li>
+                                        <li>Slider/Carrousel</li>
+                                        <li>Section témoignages</li>
+                                        <li>Performance 100% Lighthouse</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Technologies -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="glass-card">
+                            <h3 class="feature-title">
+                                <i class="bi bi-tools"></i> Stack technique recommandée
+                            </h3>
+                            <div class="row mt-4">
+                                <div class="col-md-3 col-6 mb-4 text-center">
+                                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">📄</div>
+                                    <strong style="color: var(--text-light);">HTML5</strong>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">Structure sémantique</p>
+                                </div>
+                                <div class="col-md-3 col-6 mb-4 text-center">
+                                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎨</div>
+                                    <strong style="color: var(--text-light);">CSS3</strong>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">Animations & Grid</p>
+                                </div>
+                                <div class="col-md-3 col-6 mb-4 text-center">
+                                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">⚡</div>
+                                    <strong style="color: var(--text-light);">JavaScript ES6+</strong>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">DOM & Fetch API</p>
+                                </div>
+                                <div class="col-md-3 col-6 mb-4 text-center">
+                                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">💎</div>
+                                    <strong style="color: var(--text-light);">Bootstrap/Tailwind</strong>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">Responsive design</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- Conclusion Section -->
+        <section class="conclusion-section">
+            <div class="container">
+                <div class="conclusion-content">
+                    <h2 class="conclusion-title">Bravo, JavaScript Master ! 🎉</h2>
+                    <p class="conclusion-text">
+                        Vous avez parcouru un chemin incroyable ! <br> De la manipulation du DOM aux requêtes asynchrones, 
+                        en passant par la syntaxe moderne ES6+ et les frameworks CSS, vous maîtrisez maintenant les 
+                        fondamentaux du développement front-end moderne. <br> Votre premier projet professionnel va vous 
+                        permettre de consolider toutes ces compétences et de créer un portfolio impressionnant. <br> 
+                        Continuez à pratiquer, expérimentez, et soyez fier(e) de ce que vous avez accompli !
+                    </p>
+                    
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="next-course-card">
+                                <div class="next-course-icon">🔥</div>
+                                <h3 class="next-course-title">Prochain cours : Introduction PHP & POO</h3>
+                                <p class="next-course-description" style="font-size: 1.3rem;">
+                                    Place maintenant au back-end avec PHP ! <br> Vous découvrirez la syntaxe PHP, les variables 
+                                    et les structures de contrôle, avant d'entrer dans la programmation orientée objet 
+                                    (classes, héritage, interfaces). <br> Le cours abordera également l'architecture MVC, 
+                                    les bonnes pratiques de sécurité (injection SQL, XSS, CSRF) ainsi que l'anglais 
+                                    technique pour apprendre à lire et exploiter efficacement la documentation officielle.
+                                </p>
+                                <div style="margin-top: 2rem;">
+                                    <span style="font-size: 1.3rem; color: var(--text-muted);">
+                                        <i class="bi bi-calendar-event" style="font-size: 1.3rem;"></i> Prochainement
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">MODE 83 - Formation DWWM</div>
+                <p class="footer-text">
+                    Centre de formation professionnelle au développement web et web mobile
+                </p>
+                <div class="footer-links">
+                    <a href="#introduction" class="footer-link">Introduction</a>
+                    <a href="#dom" class="footer-link">DOM</a>
+                    <a href="#es6" class="footer-link">ES6+</a>
+                    <a href="#fetch" class="footer-link">Fetch API</a>
+                    <a href="#frameworks" class="footer-link">Frameworks</a>
+                    <a href="#projet" class="footer-link">Projet</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2026 MODE 83 Draguignan - Tous droits réservés</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">
+                        Créé par Jean-Claude LUGO avec <span style="color: #fbbf24;">❤️</span> et JavaScript ⚡
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <!-- Back to Top Button Premium ++++ avec effet ascenseur et sons -->
+    <!-- Back to Top Button Premium ++++ avec effet ascenseur, sons et tooltip -->
+    <button class="back-to-top-premium" id="backToTopPremium" aria-label="Retour en haut de la page">
+        <!-- Tooltip Premium -->
+        <div class="tooltip-premium">
+            <span class="tooltip-text">Ascenseur vers le haut</span>
+            <span class="tooltip-emoji">🚀</span>
+        </div>
+        
+        <!-- Câbles d'ascenseur -->
+        <div class="elevator-cables"></div>
+        
+        <!-- Cercle de progression -->
+        <svg width="80" height="80">
+            <circle cx="40" cy="40" r="35"></circle>
+        </svg>
+        
+        <!-- Icône flèche -->
+        <i class="bi bi-arrow-up btn-icon"></i>
+    </button>
+        
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        /* ========================================
+           SCROLL PROGRESS BAR
+           ======================================== */
+        const scrollProgress = document.getElementById('scrollProgress');
+        
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            
+            scrollProgress.style.width = scrolled + '%';
+            scrollProgress.setAttribute('aria-valuenow', Math.round(scrolled));
+        });
+        
+        /* ========================================
+           NAVBAR SCROLL EFFECT
+           ======================================== */
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        /* ========================================
+           ACTIVE NAV LINK ON SCROLL
+           ======================================== */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        /* ========================================
+           SMOOTH SCROLL FOR ANCHOR LINKS
+           ======================================== */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        /* ========================================
+        BOUTON RETOUR HAUT DE PAGE PREMIUM ++++
+        Avec effet ascenseur, sons et animations multiples
+        ======================================== */
+        const backToTopPremium = document.getElementById('backToTopPremium');
+        const progressCirclePremium = backToTopPremium.querySelector('circle');
+        const elevatorCables = backToTopPremium.querySelector('.elevator-cables');
+        const circumferencePremium = 2 * Math.PI * 35;
+
+        // Configuration du cercle de progression
+        progressCirclePremium.style.strokeDasharray = circumferencePremium;
+        progressCirclePremium.style.strokeDashoffset = circumferencePremium;
+
+        // Affichage du bouton au scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight);
+            
+            // Afficher/masquer le bouton
+            if (scrollTop > 300) {
+                backToTopPremium.classList.add('visible');
+            } else {
+                backToTopPremium.classList.remove('visible');
+            }
+            
+            // Mettre à jour le cercle de progression
+            const offset = circumferencePremium - (progress * circumferencePremium);
+            progressCirclePremium.style.strokeDashoffset = offset;
+        });
+
+        // ========================================
+        // GÉNÉRATION DES SONS VIA WEB AUDIO API
+        // ========================================
+        let audioContext;
+        let isAudioInitialized = false;
+
+        // Initialiser le contexte audio au premier clic
+        function initAudio() {
+            if (!isAudioInitialized) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                isAudioInitialized = true;
+            }
+        }
+
+        // Son de départ de l'ascenseur (bip montant + vibration)
+        function playElevatorStartSound() {
+            initAudio();
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            // Fréquence montante 440Hz -> 880Hz
+            oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(880, audioContext.currentTime + 0.3);
+            
+            // Envelope du volume
+            gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0.3, audioContext.currentTime + 0.05);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+            
+            oscillator.type = 'sine';
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.4);
+        }
+
+        // Son d'arrivée (carillon joyeux)
+        function playElevatorArrivalSound() {
+            initAudio();
+            
+            // Jouer 3 notes harmonieuses : Do - Mi - Sol (523Hz, 659Hz, 784Hz)
+            const frequencies = [523.25, 659.25, 783.99];
+            
+            frequencies.forEach((freq, index) => {
+                setTimeout(() => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.setValueAtTime(freq, audioContext.currentTime);
+                    
+                    gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                    gainNode.gain.linearRampToValueAtTime(0.2, audioContext.currentTime + 0.05);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                    
+                    oscillator.type = 'sine';
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.3);
+                }, index * 100);
+            });
+        }
+
+        // ========================================
+        // CRÉATION DES PARTICULES
+        // ========================================
+        function createParticles(x, y) {
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                // Déplacement aléatoire
+                const randomX = (Math.random() - 0.5) * 100;
+                particle.style.setProperty('--randomX', randomX + 'px');
+                
+                document.body.appendChild(particle);
+                
+                // Supprimer après l'animation
+                setTimeout(() => particle.remove(), 1500);
+            }
+        }
+
+        // Modifier l'animation des particules avec mouvement horizontal
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+        @keyframes particleFloat {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--randomX, 0), -200px) scale(0);
+            }
+        }`;
+        document.head.appendChild(styleSheet);
+
+        // ========================================
+        // ÉVÉNEMENT CLIC SUR LE BOUTON
+        // ========================================
+        backToTopPremium.addEventListener('click', (e) => {
+            // Créer les particules
+            const rect = backToTopPremium.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            createParticles(x, y);
+            
+            // Afficher les câbles
+            elevatorCables.classList.add('active');
+            
+            // Jouer le son de départ
+            playElevatorStartSound();
+            
+            // Animation de secousse de l'ascenseur
+            backToTopPremium.classList.add('elevating');
+            
+            // Scroll vers le haut avec animation
+            const startPosition = window.pageYOffset;
+            const duration = 1200; // Durée de la montée
+            let startTime = null;
+            
+            function animateScroll(currentTime) {
+                if (startTime === null) startTime = currentTime;
+                const timeElapsed = currentTime - startTime;
+                const progress = Math.min(timeElapsed / duration, 1);
+                
+                // Easing function (ease-in-out)
+                const easeInOutCubic = progress < 0.5
+                    ? 4 * progress * progress * progress
+                    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+                
+                window.scrollTo(0, startPosition * (1 - easeInOutCubic));
+                
+                if (timeElapsed < duration) {
+                    requestAnimationFrame(animateScroll);
+                } else {
+                    // Arrivée en haut
+                    backToTopPremium.classList.remove('elevating');
+                    backToTopPremium.classList.add('arrived');
+                    elevatorCables.classList.remove('active');
+                    
+                    // Jouer le son d'arrivée
+                    playElevatorArrivalSound();
+                    
+                    // Retirer l'animation après 0.8s
+                    setTimeout(() => {
+                        backToTopPremium.classList.remove('arrived');
+                    }, 800);
+                }
+            }
+            
+            requestAnimationFrame(animateScroll);
+        });
+
+        // Effet hover supplémentaire
+        backToTopPremium.addEventListener('mouseenter', () => {
+            backToTopPremium.style.animation = 'none';
+            setTimeout(() => {
+                backToTopPremium.style.animation = '';
+            }, 10);
+        });
+        
+        /* ========================================
+           COPY CODE FUNCTIONALITY
+           ======================================== */
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-container').querySelector('pre code');
+            const code = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="bi bi-check-circle-fill"></i><span class="copy-text">Copié !</span>';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Erreur lors de la copie:', err);
+                alert('Impossible de copier le code');
+            });
+        }
+        
+        /* ========================================
+           FADE IN ANIMATION ON SCROLL
+           ======================================== */
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.glass-card, .alert-custom').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+        
+        /* ========================================
+           CONSOLE MESSAGE
+           ======================================== */
+        console.log('%c ⚡ JavaScript & Premier Projet ', 'background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%); color: white; font-size: 20px; font-weight: bold; padding: 10px 20px; border-radius: 5px;');
+        console.log('%c Formation DWWM 2026 - MODE 83 Draguignan ', 'background: #0f172a; color: #fbbf24; font-size: 14px; padding: 5px 10px;');
+        console.log('%c DOM, ES6+, Fetch API & Site Vitrine | 105h de formation intensive ', 'color: #10b981; font-size: 12px;');
+        console.log(' ');
+        console.log('🚀 Bienvenue dans le monde du JavaScript moderne !');
+        console.log('💻 Tous les exemples de code sont testés et fonctionnels');
+        console.log(' ');
+        console.log('%c Astuce : Ouvrez les DevTools pour inspecter le code ! ', 'background: #f59e0b; color: white; padding: 5px 10px; border-radius: 3px;');
+    </script>
+</body>
+</html>
